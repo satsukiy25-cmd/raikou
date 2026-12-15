@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>新規登録 - 九州中央リハビリテーション学院</title>
+    <link rel="stylesheet" href="common.css" />
+    <script type="module" src="signup.js"></script>
+</head>
+
+<body class="auth-page signup-page">
+    <div class="signup-container">
+        <img 
+            src="https://www.kcr.ac.jp/wp/wp-content/themes/tmp_2024/assets/images/common/apple-touch-icon.png" 
+            alt="九中リハ校章" 
+            class="school-logo" 
+        />
+        <h1>九州中央リハビリテーション学院</h1>
+        <h2>新規登録</h2>
+        <p class="sub-text" id="sub-title">ステップ 1/2: メールアドレスとパスワードを入力してください。</p>
+
+        <!-- ステップインジケーター -->
+        <div class="step-bar">
+            <div class="step-dot active" id="dot-1"></div>
+            <div class="step-dot" id="dot-2"></div>
+        </div>
+
+        <form id="signup-form" class="form-body">
+            <!-- STEP 1: アカウント情報 -->
+            <div class="step-content active" id="step-1">
+                <div class="form-group">
+                    <label for="email">メールアドレス <span class="req-badge">必須</span></label>
+                    <input type="email" id="email" placeholder="example@mail.com" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">パスワード（8文字以上・英数組み合わせ） <span class="req-badge">必須</span></label>
+                    <input type="password" id="password" placeholder="半角英数字を混ぜて8文字以上" minlength="8" required />
+                    
+                    <label class="show-password">
+                        <input type="checkbox" id="toggle-pw"> パスワードを表示
+                    </label>
+                </div>
+
+                <button type="button" class="btn-submit" id="btn-to-step2">次へ（プロフィール入力） ➔</button>
+            </div>
+
+            <!-- STEP 2: プロフィール情報 -->
+            <div class="step-content" id="step-2">
+                <div class="form-group">
+                    <label for="user_name">お名前（氏名） <span class="req-badge">必須</span></label>
+                    <input type="text" id="user_name" placeholder="例: 山田 太郎" />
+                </div>
+
+                <div class="form-group">
+                    <label for="school_name">学校名 <span class="req-badge">必須</span></label>
+                    <input type="text" id="school_name" placeholder="例: 九州高校" />
+                </div>
+
+                <div class="form-group">
+                    <label for="grade">区分・学年</label>
+                    <select id="grade">
+                        <option value="高校3年生">高校3年生</option>
+                        <option value="高校2年生">高校2年生</option>
+                        <option value="高校1年生">高校1年生</option>
+                        <option value="社会人・既卒">社会人・既卒</option>
+                        <option value="保護者・その他">保護者・その他</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-back" id="btn-to-step1">⬅ 戻る</button>
+                    <button type="submit" class="btn-submit btn-complete">登録を完了する</button>
+                </div>
+            </div>
+        </form>
+
+        <a href="login.html" class="login-link">すでにアカウントをお持ちの方はこちら（ログイン）</a>
+    </div>
+</body>
+</html>

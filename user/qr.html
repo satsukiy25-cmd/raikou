@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRコード読み取り - 来校ナビ</title>
+    <link rel="stylesheet" href="common.css">
+
+    <!-- QRコード解析用ライブラリ -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    
+    <!-- QR読み取り制御スクリプト -->
+    <script type="module" src="qr.js"></script>
+</head>
+
+<body>
+    <!-- 共通上部ナビゲーションバー -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="home.html" class="nav-back-btn">← ホームへ</a>
+            <div class="header-pill">QRスキャン</div>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <div class="qr-card">
+            <h1>📷 QRコード読み取り</h1>
+            <p>会場にあるQRコードをカメラにかざしてください</p>
+
+            <!-- カメラ映像描画エリア -->
+            <div id="qr-reader"></div>
+
+            <a href="home.html" class="back-btn" id="cancel-btn">← ホームに戻る</a>
+        </div>
+
+        <footer class="app-footer">&copy; kyushutyuo Navigation System</footer>
+    </main>
+</body>
+</html>

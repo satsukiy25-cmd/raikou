@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>お問い合わせ - 来校ナビ</title>
+  <link rel="stylesheet" href="common.css" />
+  <script type="module" src="contact.js"></script>
+</head>
+<body class="page-contact">
+
+  <!-- 学科クイズ・ミニゲームと完全共通の上部ナビゲーションバー -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="home.html" class="nav-back-btn">← ホームへ</a>
+      <div class="header-pill">お問い合わせ</div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div class="page-header-en">INQUIRY &amp; SUPPORT</div>
+      <h1>お問い合わせ</h1>
+      <p>オープンキャンパスの参加予約・入試や学費のご相談・アプリの使い方など、お気軽にお問い合わせください。</p>
+    </div>
+
+    <!-- お問い合わせ入力フォーム -->
+    <section class="contact-card">
+      <h2 class="contact-section-title">📩 お問い合わせフォーム</h2>
+
+      <div id="contact-notice" class="contact-notice" role="status" aria-live="polite"></div>
+
+      <form id="contact-form">
+        <div class="contact-form-group">
+          <label for="contact-name">お名前<span class="required-badge">必須</span></label>
+          <input type="text" id="contact-name" class="contact-input" placeholder="例：九中 太郎" required />
+        </div>
+
+        <div class="contact-form-group">
+          <label for="contact-email">返信先メールアドレス<span class="required-badge">必須</span></label>
+          <input type="email" id="contact-email" class="contact-input" placeholder="example@mail.com" required />
+        </div>
+
+        <div class="contact-form-group">
+          <label for="contact-category">お問い合わせ種別<span class="required-badge">必須</span></label>
+          <select id="contact-category" class="contact-select" required>
+            <option value="オープンキャンパス・予約について">オープンキャンパス・予約について</option>
+            <option value="入試・学費・奨学金について">入試・学費・奨学金について</option>
+            <option value="学科・カリキュラムについて">学科・カリキュラムについて</option>
+            <option value="来校ナビ（QR・ポイント・クイズ）の不具合">来校ナビ（QR・ポイント・クイズ）の不具合</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+
+        <div class="contact-form-group">
+          <label for="contact-subject">件名<span class="required-badge">必須</span></label>
+          <input type="text" id="contact-subject" class="contact-input" placeholder="例：次回オープンキャンパスの持ち物について" maxlength="80" required />
+        </div>
+
+        <div class="contact-form-group">
+          <label for="contact-message">お問い合わせ内容<span class="required-badge">必須</span></label>
+          <textarea id="contact-message" class="contact-textarea" rows="5" placeholder="ご質問やご相談内容を詳しくご記入ください。" maxlength="1500" required></textarea>
+        </div>
+
+        <button type="submit" id="contact-submit-btn" class="primary-btn">送信する</button>
+      </form>
+    </section>
+
+    <!-- 送信済みのお問い合わせ履歴＆返信確認 -->
+    <section class="contact-card">
+      <h2 class="contact-section-title">📋 送信履歴・学校からの返信</h2>
+      <div id="inquiry-history-list">
+        <p style="font-size: 0.85rem; color: #94A3B8; text-align: center; margin: 12px 0;">読み込み中...</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">&copy; kyushutyuo Navigation System</footer>
+  </main>
+
+</body>
+</html>

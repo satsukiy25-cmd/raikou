@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ポイント履歴 - 来校ナビ</title>
+  <link rel="stylesheet" href="common.css" />
+  <script type="module" src="point.js"></script>
+</head>
+<body>
+
+  <!-- 共通上部バー -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="home.html" class="nav-back-btn">← ホームへ</a>
+      <span class="header-pill">📜 ポイント履歴</span>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div class="page-title-en page-header-en">POINT HISTORY</div>
+      <h1>ポイント履歴</h1>
+      <p>獲得・交換したポイントの履歴を確認できます</p>
+    </div>
+
+    <!-- 保有ポイントカード -->
+    <div class="points-card">
+      <div class="points-content">
+        <div class="points-left">
+          <h2>現在保有のポイント</h2>
+          <div class="points-val" id="user-points">-- pt</div>
+          <p class="points-sub">イベント参加やクイズでポイントが溜まります</p>
+        </div>
+        <a href="qr.html" class="qr-btn" aria-label="QRコード読み取り">
+          <span class="qr-icon">📷</span>
+          <span class="qr-label">読み取る</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ポイント獲得・使用履歴リスト（直近10件） -->
+    <section class="app-card">
+      <h2 class="history-title">📜 ポイント獲得・使用履歴（直近10件）</h2>
+      <ul class="history-list" id="history-list">
+        <li class="empty-msg">履歴を読み込んでいます...</li>
+      </ul>
+    </section>
+
+    <footer class="app-footer">© kyushutyuo Navigation System</footer>
+  </main>
+
+</body>
+</html>

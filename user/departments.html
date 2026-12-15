@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学科・コース案内 - 来校ナビ</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body>
+
+  <!-- 共通上部バー -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="home.html" class="nav-back-btn">← ホームへ</a>
+      <span class="header-pill">🏫 全5学科ガイド</span>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div class="page-header-en">DEPARTMENTS &amp; COURSES</div>
+      <h1>学科・コース案内</h1>
+      <p>九州中央リハビリテーション学院の全5学科・コースを紹介！</p>
+    </div>
+
+    <!-- 5学科タブ（1行横並び） -->
+    <div class="dept-tabs" id="dept-tabs">
+      <button type="button" class="dept-tab active" data-dept="理学療法学科">理学療法学科</button>
+      <button type="button" class="dept-tab" data-dept="作業療法学科">作業療法学科</button>
+      <button type="button" class="dept-tab" data-dept="看護学科">看護学科</button>
+      <button type="button" class="dept-tab" data-dept="介護福祉学科">介護福祉学科</button>
+      <button type="button" class="dept-tab" data-dept="情報システム学科">情報システム学科</button>
+    </div>
+
+    <!-- 選択した学科の詳細表示 -->
+    <div id="dept-content"></div>
+
+    <!-- 学科クイズ連携ボタン -->
+    <div class="cta-box">
+      <p id="cta-desc">学んだ内容をもとにクイズに挑戦して 10pt ゲットしよう！</p>
+      <a href="quiz.html" id="cta-btn" class="cta-btn">📝 理学療法学科のクイズに挑戦する →</a>
+    </div>
+
+    <footer class="app-footer">© kyushutyuo Navigation System</footer>
+  </main>
+
+  <script>
+    const DEPARTMENTS_DATA = {
+      "理学療法学科": {
+        en: "Physical Therapy (PT)",
+        category: "1号館・医療リハビリ系",
+        catch: "こころを笑顔に。関節運動や筋力を向上させ、スポーツから医療・介護予防まで幅広く活躍するプロへ。",
+        specs: [
+          { label: "課程・校舎", value: "昼間部（1号館）" },
+          { label: "修業年限", value: "4年制" },
+          { label: "取得称号", value: "高度専門士" }
+        ],
+        theme: { color: "#2563EB", bg: "#EFF6FF", border: "#BFDBFE", light: "#60A5FA" },
+        overview: "高齢者の転倒や事故による運動器障害（骨折・捻挫など）、脳卒中の後遺症、さらには心臓や呼吸器などの内部障害まで、医学的な知識と技術で身体の“動き”を回復させる理学療法士を4年間で育成します。開校以来100%の就職実績と担任制のきめ細かなフォローで国家試験合格へ導きます。",
+        features: [
+          { title: "『スポーツ理学療法学』と現場でのトレーナー活動", desc: "スポーツ分野を専門とする教員のもと、学生と一緒に実際のスポーツ現場へ出向き、トレーナー活動やメディカルサポートを実践的に学びます。" },
+          { title: "タブレット・3D人体アプリを活用した最新ICT教育", desc: "3D画像で骨格・筋肉の動きを立体的に学び、動作解析室（CYBEX）や水治室・レッドコードなど1号館の最新機器を使った演習を行います。" },
+          { title: "多彩な資格を持つ教員陣と22時まで使える学習環境", desc: "専門理学療法士・心臓リハビリテーション指導士・呼吸療法認定士など多彩な教員が在籍。1号館図書室・学習室は国試対策として22:00まで開放しています。" }
+        ],
+        steps: [
+          { year: "1年次", title: "人体の基礎を学ぶ", desc: "解剖生理学・運動機能学など医学の基礎を習得。骨・筋・神経・臓器の名称や働きを学び、人間関係学や基礎セミナーで医療人の土台を築きます。" },
+          { year: "2年次", title: "理学療法の専門テクニックを学ぶ", desc: "1年次の基礎を活かし、関節可動域や筋力の検査測定（理学療法評価学）、運動療法・物理療法・日常生活活動活動学演習を実技中心で習得します。" },
+          { year: "3年次", title: "理学療法の実践を学ぶ〈学内演習〉", desc: "これまで学んだ基礎と技術を患者さんにどう活かすか、模擬患者例を通して繰り返しシミュレーションを行い、臨床現場への対応力を高めます。" },
+          { year: "4年次", title: "臨床実習〈現場〉と国家試験合格", desc: "評価実習（3週間）や長期臨床実習（8週間×2期）で現職の理学療法士から指導を受け、理学療法士国家試験の全員合格と就職決定を目指します。" }
+        ],
+        qualifications: [
+          "理学療法士（国家試験受験資格）",
+          "高度専門士（大学院入学資格）",
+          "レッドコード・ベーシックコース修了証",
+          "福祉住環境コーディネーター"
+        ],
+        facility: "1号館（機能訓練室・水治室・動作解析室 CYBEX・レッドコード室・22時まで利用可能な図書室・学習室）",
+        careers: "熊本大学病院・熊本医療センター・済生会熊本病院・桜十字病院・熊本機能病院・整形外科クリニック・スポーツ関連施設 など",
+        recommends: [
+          "スポーツや人の体の動き・トレーニング・トレーナー活動に興味がある",
+          "ケガや病気からの回復を近くで支え、笑顔をつくる仕事がしたい",
+          "4年間じっくり学び、高度専門士と国家資格を取得して活躍したい"
+        ]
+      },
+      "作業療法学科": {
+        en: "Occupational Therapy (OT)",
+        category: "1号館・医療リハビリ系",
+        catch: "日常に感動を。「こころ」と「からだ」の生活機能を向上させ、その人らしい毎日をつくるスペシャリスト。",
+        specs: [
+          { label: "課程・校舎", value: "昼間部（1号館）" },
+          { label: "修業年限", value: "4年制" },
+          { label: "取得称号", value: "高度専門士" }
+        ],
+        theme: { color: "#059669", bg: "#ECFDF5", border: "#A7F3D0", light: "#34D399" },
+        overview: "食事・歯磨き・着替え・家事・仕事・趣味など、人が日々の生活で行うあらゆる活動（＝作業）を通して、身体機能だけでなく精神面・発達面も含めた「その人らしい生活」の回復と自立を支える作業療法士を4年間で育成します。",
+        features: [
+          { title: "陶芸・木工・革細工も学ぶ「基礎作業学実習」", desc: "1号館の木工室・手工芸室で陶芸や木工・革細工などの創作活動を体験。ものづくりを通して意欲や心理的な安心を引き出す治療技法を身につけます。" },
+          { title: "関連施設と連携した実践的なプログラム演習", desc: "2・3年次の「作業療法治療学」では法人関連施設（かがやき・輝祥苑等）と連携し、利用者様と直接交流しながら作業療法プログラムを企画・実践します。" },
+          { title: "4年間同じ仲間・担任制で支え合うアットホームな環境", desc: "クラス替えがなく4年間同じ仲間と切磋琢磨。タブレットでの3D人体学習や福祉用具・住宅改修の学びを通して、身体・精神・発達・老年領域をバランス良く習得します。" }
+        ],
+        steps: [
+          { year: "1年次", title: "人体の基礎を学ぶ", desc: "解剖生理学や運動機能学などの医学基礎に加え、基礎作業学実習や人間発達学を通して、人の心と体、作業の持つ力を学びます。" },
+          { year: "2年次", title: "作業療法の専門テクニックを学ぶ", desc: "身体障害評価学・精神障害評価学や福祉用具学を学び、日常生活活動・手工芸などの作業技術を治療に活かす方法を習得します。" },
+          { year: "3年次", title: "作業療法の実践を学ぶ〈学内演習〉", desc: "身体面・精神面に障害のある方への支援をシミュレーション演習で実践。関連施設での演習や地域リハ実習で現場対応力を養います。" },
+          { year: "4年次", title: "臨床実習〈現場〉と国家試験合格", desc: "評価実習（身障3週・精神2週）や長期臨床実習（8週間×2期）で現職作業療法士の指導のもと実践力を仕上げ、国家試験合格を目指します。" }
+        ],
+        qualifications: [
+          "作業療法士（国家試験受験資格）",
+          "高度専門士（大学院入学資格）",
+          "福祉住環境コーディネーター"
+        ],
+        facility: "1号館（木工室・手工芸室・治療室・機能訓練室・22時まで利用可能な図書室・学習室）",
+        careers: "熊本大学病院・熊本赤十字病院・済生会熊本病院・熊本県立こころの医療センター・熊本県こども総合療育センター・リハビリテーション病院 など",
+        recommends: [
+          "陶芸・ものづくり・料理やレクリエーション活動が好き",
+          "身体のケアだけでなく、心のケアや子どもの発達支援にも関心がある",
+          "4年間同じ仲間と支え合いながら国家資格・高度専門士を目指したい"
+        ]
+      },
+      "看護学科": {
+        en: "Nursing (Ns)",
+        category: "2号館・医療看護系",
+        catch: "命に向きあう。知識（Science）・技術（Skill）・精神（Spirit）の総合力で、命と心に寄り添う看護師へ。",
+        specs: [
+          { label: "課程・校舎", value: "3年課程（2号館）" },
+          { label: "修業年限", value: "3年制" },
+          { label: "取得称号", value: "専門士" }
+        ],
+        theme: { color: "#E11D48", bg: "#FFF1F2", border: "#FECDD3", light: "#FB7185" },
+        overview: "「みなさんの夢は私達の夢」を合言葉に、科学的根拠に基づいた確かな看護技術と温かい思いやりを備えた看護師を3年間で育成します。定期考査を設けず、各科目の授業終了ごとに試験を実施するスタイルで、一つひとつの学びを確実に定着させます。",
+        features: [
+          { title: "2号館5F全フロアを使った広々とした看護実習室", desc: "ベッド周りにゆとりを持たせた看護実習室や、自宅の空間を再現した在宅看護実習室を完備。沐浴や注射・採血・移乗技術などを実践的に練習できます。" },
+          { title: "定期考査なし！1科目ずつ着実に身につく学習システム", desc: "各科目の授業終了ごとに試験を実施するため、一度に全科目のテストに追われることなく、知識と技術を一つずつ確実に習得できます。" },
+          { title: "災害看護・地域看護からチーム医療まで幅広く習得", desc: "宣誓式や教育研修などの行事を通じた豊かな人間性の育成に加え、リハビリ・福祉・IT学科と同じキャンパスで多職種連携の視点を養います。" }
+        ],
+        steps: [
+          { year: "1年次", title: "「看護」との出会いに感動！", desc: "解剖生理学や基礎看護学概論、日常生活援助技術・共通基本技術を学び、初期の病院実習（療養環境を知る・対象を知る）で看護の第一歩を踏み出します。" },
+          { year: "2年次", title: "「援助」の喜びを実感！", desc: "成人・老年・小児・母性・精神など領域別の看護学と診療に伴う援助技術を習得。秋には宣誓式を経て、病院での領域別実習に挑戦します。" },
+          { year: "3年次", title: "「患者様」の笑顔にやりがい！", desc: "各領域の臨地実習や統合実習で実践力を磨き、医療現場で通用する看護師へと成長。徹底した国家試験対策で全員合格を目指します。" }
+        ],
+        qualifications: [
+          "看護師（国家試験受験資格）",
+          "専門士（称号）",
+          "保健師・助産師養成所への進学資格"
+        ],
+        facility: "2号館（5F全フロア看護実習室・在宅看護実習室・看護専門図書室・個別＆グループ学習室）",
+        careers: "熊本大学病院・熊本医療センター・熊本赤十字病院・済生会熊本病院・福田病院・慈恵病院・訪問看護ステーション・保育園 など",
+        recommends: [
+          "人の命や健康を守るやりがいのある仕事に就きたい",
+          "相手の気持ちに寄り添い、思いやりを持って支えることが好き",
+          "3年間で効率よく実践力を身につけ、看護師国家資格を取得したい"
+        ]
+      },
+      "介護福祉学科": {
+        en: "Care Work (CW)",
+        category: "3号館・福祉介護系",
+        catch: "いろんな人生に出あう。最新テクノロジー「スマート介護」と豊かな人間愛で人生に寄り添うプロへ。",
+        specs: [
+          { label: "課程・校舎", value: "昼間部（3号館）" },
+          { label: "修業年限", value: "2年制" },
+          { label: "取得称号", value: "専門士" }
+        ],
+        theme: { color: "#D97706", bg: "#FFFBEB", border: "#FDE68A", light: "#FBBF24" },
+        overview: "介護領域で唯一の国家資格「介護福祉士」を2年間で育成。抱え上げない介護（ノーリフティングケア）や医療的ケア（喀痰吸引等）に加え、介護ロボット・センサーやUDe-Sports、美容（エステティックケア）・手話・点字など多彩な複合カリキュラムが特長です。",
+        features: [
+          { title: "『スマート介護』〜介護DXとUDe-Sportsを学ぶ", desc: "介護ロボットや見守りセンサーの効果・導入方法に加え、年齢や障がいを問わず楽しめるeスポーツ「UDe-Sports」の認定証取得や地域サロン運営も学びます。" },
+          { title: "手話・点字・エステティックケアなど独自の複合カリキュラム", desc: "身だしなみで意欲を高める福祉美容（フェイシャル・ハンド・ネイルケア）や手話・点字、音楽・レクリエーションなど現場で喜ばれる多彩な技術を習得します。" },
+          { title: "1年次夏からの早期実習と関連施設との強い連携", desc: "1年次の夏から介護事業所での実習を経験。法人関連施設（輝祥苑・かがやき・グループホーム潤等）とも連携し、2年間で即戦力の介護福祉士を育てます。" }
+        ],
+        steps: [
+          { year: "1年次", title: "介護の基本と生活支援技術を学ぶ", desc: "生活支援技術・コミュニケーション・手話・エンターテインメントなどを学び、夏季の介護実習や毎週金曜の実習を通して現場の態度を身につけます。" },
+          { year: "2年次", title: "専門的知識・医療的ケアの習得と国家試験", desc: "尊厳を支える個別ケアや認知症ケア、医療的ケア（喀痰吸引・経管栄養等）の演習と5週間の介護実習を経て、介護福祉士国家試験合格を目指します。" }
+        ],
+        qualifications: [
+          "介護福祉士（国家資格）",
+          "専門士（称号）",
+          "認知症ライフパートナー",
+          "福祉住環境コーディネーター",
+          "UDe-スポーツ協会認定証"
+        ],
+        facility: "3号館1F・2F（介護浴槽完備の広い介護実習室・2WAY式調理台を備えた家政科実習室・福祉専門図書室）",
+        careers: "特別養護老人ホーム・介護老人保健施設・デイサービス・グループホーム・障がい者支援施設・病院・社会福祉協議会 など",
+        recommends: [
+          "お年寄りや人と接すること、お話を聞くことが好き",
+          "介護ロボットやUDe-Sports、福祉美容など新しい介護にも興味がある",
+          "2年間で国家資格を取得し、社会人・キャリアアップとして早く活躍したい"
+        ]
+      },
+      "情報システム学科": {
+        en: "Information Systems (IS)",
+        category: "3号館・ITデジタル系",
+        catch: "未来をみずから。好きなことを突きつめて、IT技術とクリエイティブで世の中を楽しくする人材へ！",
+        specs: [
+          { label: "課程・校舎", value: "昼間部（3号館）" },
+          { label: "修業年限", value: "2年制" },
+          { label: "取得称号", value: "専門士（大3編入可）" }
+        ],
+        theme: { color: "#4F46E5", bg: "#EEF2FF", border: "#C7D2FE", light: "#818CF8" },
+        overview: "令和8年度よりデジタルソリューション学科から「情報システム学科」へと進化！1年次にITの基礎を幅広く学び、2年次から「ITシステムコース」と「ゲーム・Webクリエイターコース」の2コースに分かれて専門性を磨きます。卒業後はIT企業への就職はもちろん、大学3年次への編入学も可能です。",
+        courses: [
+          {
+            name: "💻 ITシステムコース",
+            desc: "IT企業と連携し、システム開発やインフラ技術を幅広く学び、即戦力となるITエンジニア・プログラマーを育成します。",
+            skills: ["プログラミング", "ネットワーク設計・運用", "データベース", "クラウド技術", "RPA・業務自動化"]
+          },
+          {
+            name: "🎮 ゲーム・Webクリエイターコース",
+            desc: "現役クリエイターから直接指導を受け、企画から制作まで実践力を磨き、ゲーム・Web業界で活躍するクリエイターを育成します。",
+            skills: ["ゲーム制作・企画", "Webデザイン・HTML/CSS", "CG・映像・画像制作", "Webアプリ開発", "UI/UXデザイン"]
+          }
+        ],
+        features: [
+          { title: "1年次からの県内IT企業インターンシップ＆年間約20社の企業連携", desc: "1年次に原則5日間の県内IT企業インターンシップを実施。授業「地域経済」では年間約20社の企業から直接話を聞くことができ、1年次の秋〜冬に早期内定を獲得する学生もいます。" },
+          { title: "実務家教員による指導＆熊本版未踏プロジェクト「IPPO」採択実績", desc: "現役企業経営者やエンジニア・クリエイターが直接指導。医療系学院の強みを活かした「AIリハビリ計画支援システム」開発で熊本版未踏『IPPO』に採択されるなど実践力が身につきます。" },
+          { title: "最新iMac専用教室＆令和9年度からは一部オンライン授業にも対応", desc: "3号館3Fの改装された最新iMac専用PC室・高速Wi-Fiを完備。さらに令和9年度からは一部授業で自宅からのオンライン受講も可能になります。" }
+        ],
+        steps: [
+          { year: "1年次", title: "ITの基礎を学び、資格取得と企業連携を体験", desc: "プログラミング演習・ネットワーク・HTML/CSS・AR/VR等の基礎を習得。ITパスポートや基本情報技術者の取得を目指し、夏には県内IT企業でのインターンシップを経験します。" },
+          { year: "2年次", title: "2コースに分かれて専門スキルを磨き即戦力へ", desc: "「ITシステムコース」「ゲーム・Webクリエイターコース」に分かれ、実務家教員のもとでアプリ・システム・コンテンツ制作を深め、IT企業への就職や大学3年次編入を実現します。" }
+        ],
+        qualifications: [
+          "基本情報技術者試験（国家資格）",
+          "応用情報技術者試験（国家資格）",
+          "情報セキュリティマネジメント試験（国家資格）",
+          "ITパスポート試験（国家資格）",
+          "専門士（大学3年次編入学資格）"
+        ],
+        facility: "3号館3F専用フロア（最新iMac導入コンピューター室・全面改装教室A・3Fロビーインフォメーションモニター）",
+        careers: "アルサーガパートナーズ(株)・(株)KIS・九州デジタルソリューションズ(株)・(株)電盛社・(株)九州ソフタス・(株)RKKCSソフト・(株)テクノアート・大学3年次編入 など",
+        recommends: [
+          "プログラミングやWebサイト・ゲーム・アプリ制作に興味がある",
+          "現役エンジニアやIT企業の話を聞きながら1年次から就職活動を優位に進めたい",
+          "高校でIT未経験からスタートして国家資格や大学編入の選択肢も持ちたい"
+        ]
+      }
+    };
+
+    const tabsContainer = document.getElementById("dept-tabs");
+    const contentContainer = document.getElementById("dept-content");
+    const ctaBtn = document.getElementById("cta-btn");
+    const ctaDesc = document.getElementById("cta-desc");
+
+    function renderDepartment(deptName) {
+      const data = DEPARTMENTS_DATA[deptName];
+      if (!data) return;
+
+      document.documentElement.style.setProperty("--accent-color", data.theme.color);
+      document.documentElement.style.setProperty("--accent-bg", data.theme.bg);
+      document.documentElement.style.setProperty("--accent-border", data.theme.border);
+      document.documentElement.style.setProperty("--accent-light", data.theme.light);
+
+      document.querySelectorAll(".dept-tab").forEach((tab) => {
+        const isActive = tab.dataset.dept === deptName;
+        tab.classList.toggle("active", isActive);
+        if (isActive && window.innerWidth < 768) {
+          tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      });
+
+      const courseSectionHTML = data.courses ? `
+        <section class="app-card">
+          <div class="section-header">
+            <span>🧭</span>
+            <h3 class="section-title">2年次から選べる2つの専門コース</h3>
+          </div>
+          <div class="course-grid">
+            ${data.courses.map((c) => `
+              <div class="course-box">
+                <h4>${c.name}</h4>
+                <p>${c.desc}</p>
+                <div class="course-tags">
+                  ${c.skills.map((sk) => `<span>${sk}</span>`).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      ` : "";
+
+      contentContainer.innerHTML = `
+        <section class="dept-hero">
+          <div class="dept-hero-top">
+            <span class="dept-category">${data.category}</span>
+            <span class="dept-en">${data.en}</span>
+          </div>
+          <h2 class="dept-name">${deptName}</h2>
+          <div class="dept-catch">${data.catch}</div>
+          <div class="spec-grid">
+            ${data.specs.map((s) => `
+              <div class="spec-item">
+                <span class="spec-label">${s.label}</span>
+                <span class="spec-value">${s.value}</span>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="app-card">
+          <div class="section-header">
+            <span>📖</span>
+            <h3 class="section-title">学科の概要</h3>
+          </div>
+          <p class="overview-text">${data.overview}</p>
+        </section>
+
+        ${courseSectionHTML}
+
+        <section class="app-card">
+          <div class="section-header">
+            <span>✨</span>
+            <h3 class="section-title">${deptName}の3つの特長</h3>
+          </div>
+          <div class="feature-list">
+            ${data.features.map((f, i) => `
+              <div class="feature-card">
+                <span class="feature-badge">POINT 0${i + 1}</span>
+                <h4>${f.title}</h4>
+                <p>${f.desc}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="app-card">
+          <div class="section-header">
+            <span>📚</span>
+            <h3 class="section-title">卒業・就職までの流れ（カリキュラム）</h3>
+          </div>
+          <div class="step-list">
+            ${data.steps.map((st) => `
+              <div class="step-item">
+                <span class="step-year">${st.year}</span>
+                <div class="step-detail">
+                  <h4>${st.title}</h4>
+                  <p>${st.desc}</p>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="app-card">
+          <div class="section-header">
+            <span>🎓</span>
+            <h3 class="section-title">目指せる資格・実習施設・主な就職先</h3>
+          </div>
+          <div class="qual-wrap">
+            ${data.qualifications.map((q) => `<span class="qual-tag">${q}</span>`).join("")}
+          </div>
+          <div class="career-panel">
+            <strong>専用校舎・主な実習設備</strong>
+            ${data.facility}
+          </div>
+          <div class="career-panel">
+            <strong>主な就職先・進路実績（2025年度実績ほか）</strong>
+            ${data.careers}
+          </div>
+        </section>
+
+        <section class="app-card">
+          <div class="section-header">
+            <span>💡</span>
+            <h3 class="section-title">こんな高校生におすすめ！</h3>
+          </div>
+          <ul class="check-list">
+            ${data.recommends.map((r) => `
+              <li><span class="check-mark">✔</span><span>${r}</span></li>
+            `).join("")}
+          </ul>
+        </section>
+      `;
+
+      ctaDesc.textContent = `${deptName}の知識を試して 1問正解ごとに 10pt ゲット！`;
+      ctaBtn.textContent = `📝 ${deptName}のクイズに挑戦する →`;
+      ctaBtn.href = `quiz.html?dept=${encodeURIComponent(deptName)}`;
+    }
+
+    tabsContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest(".dept-tab");
+      if (!btn) return;
+      renderDepartment(btn.dataset.dept);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialDept = params.get("dept");
+    renderDepartment(DEPARTMENTS_DATA[initialDept] ? initialDept : "理学療法学科");
+  </script>
+</body>
+</html>

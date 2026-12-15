@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポイント交換所 - 来校ナビ</title>
+    <link rel="stylesheet" href="common.css">
+
+    <!-- QRコード解析ライブラリ -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script type="module" src="exchange.js"></script>
+</head>
+<body>
+
+    <!-- 共通上部ナビゲーションバー -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="home.html" class="nav-back-btn">← ホームへ</a>
+            <div class="header-pill">ポイント交換所</div>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <!-- 保有ポイント表示バナー -->
+        <div class="points-banner">
+            <div class="points-banner-top">
+                <h1>🎁 ポイント交換所</h1>
+            </div>
+            <div class="current-points-box">
+                <span class="current-points-label">現在の保有ポイント</span>
+                <span class="current-points-value" id="user-points">--- pt</span>
+            </div>
+        </div>
+
+        <!-- 交換できる景品一覧 -->
+        <h2 class="section-title">✨ 交換できる景品・特典</h2>
+        <div class="reward-grid" id="reward-list">
+            <p style="text-align: center; color: #94A3B8;">景品情報を読み込んでいます...</p>
+        </div>
+
+        <!-- 交換済み景品一覧 -->
+        <h2 class="section-title">🎟️ 交換済み景品</h2>
+        <div class="ticket-list" id="ticket-list">
+            <p style="text-align: center; color: #94A3B8; font-size: 0.85rem;">交換済みの景品はありません</p>
+        </div>
+
+        <footer class="app-footer">&copy; kyushutyuo Navigation System</footer>
+    </main>
+
+    <!-- QRコード読み取りカメラモーダル -->
+    <div class="modal-overlay" id="qr-modal">
+        <div class="qr-modal-box">
+            <h3>📷 受付のQRコードを読み取る</h3>
+            <div class="qr-target-summary" id="qr-target-summary"></div>
+            <div class="camera-viewport">
+                <video id="qr-video" autoplay playsinline muted></video>
+                <div class="scan-guide"></div>
+            </div>
+            <p class="qr-status-msg" id="qr-status-msg">受付の交換用QRコードを枠内に映してください</p>
+            <button type="button" class="modal-cancel-btn" id="qr-cancel-btn">キャンセル</button>
+        </div>
+    </div>
+
+</body>
+</html>

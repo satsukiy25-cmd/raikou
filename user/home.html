@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>九州中央リハビリテーション学院 来校ナビ</title>
+
+    <link rel="stylesheet" href="common.css">
+    <script type="module" src="home.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        
+        <!-- 1. プロフィール枠（アイコンタップで変更可能） -->
+        <div class="card profile-card">
+            <button type="button" class="user-avatar-btn" id="open-avatar-modal-btn" aria-label="プロフィールアイコンを変更">
+                <span class="user-avatar-inner" id="user-avatar-display">👤</span>
+                <span class="avatar-edit-badge" aria-hidden="true">📷</span>
+            </button>
+            <div class="user-info">
+                <h2 id="user-name">読み込み中...</h2>
+                <div class="user-sub-info">
+                    <div id="user-school">学校名読み込み中</div>
+                    <div id="user-grade"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. ポイント枠 -->
+        <div class="points-card">
+            <div class="points-content">
+                <a href="point.html" class="points-left">
+                    <h2>現在保有のポイント</h2>
+                    <div class="points-val" id="user-points">-- pt</div>
+                    <p class="points-sub">イベント参加やゲームでポイントを溜めよう！</p>
+                </a>
+
+                <a href="qr.html" class="qr-btn" aria-label="QRコード読み取り">
+                    <span class="qr-icon">📷</span>
+                    <span class="qr-label">読み取る</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 3. イベント一覧枠（最終更新日時表示付き） -->
+        <div class="card events-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; border-bottom: 2px solid #EAF4EE; padding-bottom: 8px;">
+                <h2 style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;"><span aria-hidden="true">📅</span> イベント一覧</h2>
+                <span id="events-last-updated" style="font-size: 0.74rem; color: #637A98; font-weight: 700;"></span>
+            </div>
+            <ul class="event-list" id="home-event-list">
+                <li class="event-item" style="justify-content: center; color: #94A3B8;">
+                    イベント情報を読み込んでいます...
+                </li>
+            </ul>
+        </div>
+
+        <!-- 4. 学科クイズ枠 -->
+        <a href="quiz.html" class="menu-card color-blue">
+            <span class="menu-icon" aria-hidden="true">❓</span>
+            <div class="menu-text">
+                <h3>学科クイズ</h3>
+                <p>クイズに正解して10ptゲットしよう！</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- 5. ミニゲーム枠 -->
+        <a href="game.html" class="menu-card color-purple">
+            <span class="menu-icon" aria-hidden="true">🎴</span>
+            <div class="menu-text">
+                <h3>ミニゲーム</h3>
+                <p>絵合わせでポイントゲット！</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- 6. 学科説明枠 -->
+        <a href="departments.html" class="menu-card color-green">
+            <span class="menu-icon" aria-hidden="true">🏫</span>
+            <div class="menu-text">
+                <h3>学科・コース案内</h3>
+                <p>カリキュラムや学べる分野</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- 7. ポイント交換枠 -->
+        <a href="exchange.html" class="menu-card color-amber">
+            <span class="menu-icon" aria-hidden="true">🎁</span>
+            <div class="menu-text">
+                <h3>ポイント交換所</h3>
+                <p>限定グッズ・特典と交換</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- 8. お問い合わせ枠 -->
+        <a href="contact.html" class="menu-card color-blue">
+            <span class="menu-icon" aria-hidden="true">💬</span>
+            <div class="menu-text">
+                <h3>お問い合わせ</h3>
+                <p>イベント・入試・アプリの不具合など</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <button type="button" class="logout-btn" onclick="logout()">ログアウト</button>
+
+        <!-- 共通フッター -->
+        <footer class="app-footer">&copy; kyushutyuo Navigation System</footer>
+
+    </div>
+
+    <!-- アイコン変更モーダル -->
+    <div class="nav-modal-overlay" id="avatar-modal">
+        <div class="nav-modal-card">
+            <div class="nav-modal-header">
+                <h3>✨ プロフィールアイコン変更</h3>
+                <button type="button" class="nav-modal-close" id="avatar-modal-close-btn">✕</button>
+            </div>
+
+            <div class="avatar-preview-area">
+                <div class="avatar-preview-circle" id="avatar-preview-circle">👤</div>
+                <span style="font-size: 0.76rem; color: #64748B;">プレビュー</span>
+            </div>
+
+            <span class="avatar-section-label">① おすすめアイコンから選ぶ</span>
+            <div class="preset-emoji-grid" id="preset-emoji-grid">
+                <button type="button" class="preset-emoji-btn" data-emoji="👤">👤</button>
+                <button type="button" class="preset-emoji-btn" data-emoji="🩺">🩺</button>
+                <button type="button" class="preset-emoji-btn" data-emoji="🏥">🏥</button>
+                <button type="button" class="preset-emoji-btn" data-emoji="💻">💻</button>
+                <button type="button" class="preset-emoji-btn" data-emoji="🎮">🎮</button>
+                <button type="button" class="preset-emoji-btn" data-emoji="🐶">🐶</button>
+                <button type="button" class="preset-emoji-btn" data-emoji="🐱">🐱</button>
+                <button type="button" class="preset-emoji-btn" data-emoji="🐻">🐻</button>
+                <button type="button" class="preset-emoji-btn" data-emoji="🦊">🦊</button>
+                <button type="button" class="preset-emoji-btn" data-emoji="🐼">🐼</button>
+                <button type="button" class="preset-emoji-btn" data-emoji="⚽">⚽</button>
+                <button type="button" class="preset-emoji-btn" data-emoji="🌸">🌸</button>
+            </div>
+
+            <span class="avatar-section-label">② スマホの写真・画像から選ぶ</span>
+            <label class="photo-upload-label" for="avatar-file-input">
+                <span>🖼️ アルバム・写真から画像を選択</span>
+                <input type="file" id="avatar-file-input" accept="image/*" style="display: none;">
+            </label>
+
+            <button type="button" class="avatar-save-btn" id="avatar-save-btn">このアイコンに決定する</button>
+        </div>
+    </div>
+
+    <!-- イベント詳細モーダル -->
+    <div class="nav-modal-overlay" id="event-modal">
+        <div class="nav-modal-card">
+            <div class="nav-modal-header">
+                <h3 id="modal-event-title">イベント詳細</h3>
+                <button type="button" class="nav-modal-close" id="modal-close-btn">✕</button>
+            </div>
+            <p id="modal-event-date" style="font-size: 0.85rem; font-weight: 700; color: #278568; margin-bottom: 10px;"></p>
+            <p id="modal-event-desc" style="font-size: 0.9rem; color: #334155; white-space: pre-wrap; margin-bottom: 18px;"></p>
+            <button type="button" class="avatar-save-btn" id="modal-ok-btn">閉じる</button>
+        </div>
+    </div>
+    
+</body>
+</html>

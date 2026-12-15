@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ミニゲーム（絵合わせ） - 来校ナビ</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body>
+
+  <!-- 共通上部ナビゲーションバー -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="home.html" class="nav-back-btn">← ホームへ</a>
+      <div class="header-pill">ミニゲーム</div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div class="page-header-en">MINI GAME</div>
+      <h1>学科アイコン絵合わせ</h1>
+      <p>同じ絵柄のカードを2枚そろえてクリアしよう！</p>
+    </div>
+
+    <!-- スコア・手数バー -->
+    <div class="game-status-bar">
+      <div class="status-box">
+        <span class="status-label">そろえたペア</span>
+        <strong class="status-value"><span id="matched-count">0</span> / 6</strong>
+      </div>
+      <div class="status-divider"></div>
+      <div class="status-box">
+        <span class="status-label">めくった回数</span>
+        <strong class="status-value"><span id="moves-count">0</span> 回</strong>
+      </div>
+    </div>
+
+    <!-- クリア時の通知ボックス -->
+    <div id="clear-banner" class="clear-banner">
+      <h2>🎉 クリアおめでとう！</h2>
+      <p id="clear-message">すべてのカードをそろえました！</p>
+      <button type="button" id="retry-btn" class="primary-btn">もう一度あそぶ</button>
+    </div>
+
+    <!-- 12枚のカード盤面 -->
+    <div id="card-grid" class="card-grid"></div>
+
+    <footer class="app-footer">&copy; kyushutyuo Navigation System</footer>
+  </main>
+
+  <script>
+    // 5学科＋学院テーマの6ペア（計12枚）
+    const CARD_PAIRS = [
+      { id: "pt", emoji: "🏃", label: "理学療法" },
+      { id: "ot", emoji: "🎨", label: "作業療法" },
+      { id: "ns", emoji: "🩺", label: "看護" },
+      { id: "cw", emoji: "🤝", label: "介護福祉" },
+      { id: "is", emoji: "💻", label: "情報システム" },
+      { id: "kcr", emoji: "🏫", label: "九州中央" }
+    ];
+
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let moves = 0;
+    let isLocked = false;
+
+    const cardGrid = document.getElementById("card-grid");
+    const matchedCountEl = document.getElementById("matched-count");
+    const movesCountEl = document.getElementById("moves-count");
+    const clearBanner = document.getElementById("clear-banner");
+    const clearMessageEl = document.getElementById("clear-message");
+    const retryBtn = document.getElementById("retry-btn");
+
+    // ゲーム初期化・シャッフル描画
+    function initGame() {
+      flippedCards = [];
+      matchedPairs = 0;
+      moves = 0;
+      isLocked = false;
+
+      matchedCountEl.textContent = "0";
+      movesCountEl.textContent = "0";
+      clearBanner.classList.remove("visible");
+
+      // 6ペアを複製して12枚にし、ランダムシャッフル
+      const deck = [...CARD_PAIRS, ...CARD_PAIRS].sort(() => Math.random() - 0.5);
+
+      cardGrid.innerHTML = "";
+      deck.forEach((item) => {
+        const cardEl = document.createElement("div");
+        cardEl.className = "memory-card";
+        cardEl.dataset.pairId = item.id;
+        cardEl.innerHTML = `
+          <div class="card-back">?</div>
+          <div class="card-front">
+            <span class="card-emoji">${item.emoji}</span>
+            <span class="card-label">${item.label}</span>
+          </div>
+        `;
+        cardEl.addEventListener("click", () => handleCardClick(cardEl));
+        cardGrid.appendChild(cardEl);
+      });
+    }
+
+    // カードタップ時の判定
+    function handleCardClick(cardEl) {
+      if (isLocked) return;
+      if (cardEl.classList.contains("flipped") || cardEl.classList.contains("matched")) return;
+
+      cardEl.classList.add("flipped");
+      flippedCards.push(cardEl);
+
+      if (flippedCards.length === 2) {
+        moves++;
+        movesCountEl.textContent = moves;
+        isLocked = true;
+
+        const [first, second] = flippedCards;
+        if (first.dataset.pairId === second.dataset.pairId) {
+          // ペア成立
+          first.classList.add("matched");
+          second.classList.add("matched");
+          flippedCards = [];
+          matchedPairs++;
+          matchedCountEl.textContent = matchedPairs;
+          isLocked = false;
+
+          if (matchedPairs === CARD_PAIRS.length) {
+            clearBanner.classList.add("visible");
+            clearMessageEl.textContent = `${moves}回の操作で6ペアすべてそろえました！`;
+          }
+        } else {
+          // 不一致：0.75秒後に裏返す
+          setTimeout(() => {
+            first.classList.remove("flipped");
+            second.classList.remove("flipped");
+            flippedCards = [];
+            isLocked = false;
+          }, 750);
+        }
+      }
+    }
+
+    retryBtn.addEventListener("click", initGame);
+
+    // 初期表示時にゲーム開始
+    initGame();
+  </script>
+</body>
+</html>

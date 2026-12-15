@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学科クイズ - 来校ナビ</title>
+  <link rel="stylesheet" href="common.css" />
+  <script type="module" src="quiz.js"></script>
+</head>
+<body>
+
+  <!-- 共通上部バー -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="home.html" class="nav-back-btn">← ホームへ</a>
+      <div class="header-pill">保有ポイント：<strong id="user-points">--</strong> pt</div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div class="page-header-en">DEPARTMENT QUIZ</div>
+      <h1>学科クイズ</h1>
+      <p>各学科のクイズに正解して 10pt ゲットしよう！</p>
+    </div>
+
+    <div class="section-label">1. 挑戦する学科を選択</div>
+    <div class="dept-grid">
+      <button type="button" class="dept-btn active" data-dept="理学療法学科">
+        <span class="dept-btn-name">理学療法学科</span>
+        <span class="dept-status" data-status="理学療法学科">読込中...</span>
+      </button>
+      <button type="button" class="dept-btn" data-dept="作業療法学科">
+        <span class="dept-btn-name">作業療法学科</span>
+        <span class="dept-status" data-status="作業療法学科">読込中...</span>
+      </button>
+      <button type="button" class="dept-btn" data-dept="看護学科">
+        <span class="dept-btn-name">看護学科</span>
+        <span class="dept-status" data-status="看護学科">読込中...</span>
+      </button>
+      <button type="button" class="dept-btn" data-dept="介護福祉学科">
+        <span class="dept-btn-name">介護福祉学科</span>
+        <span class="dept-status" data-status="介護福祉学科">読込中...</span>
+      </button>
+      <button type="button" class="dept-btn" data-dept="情報システム学科">
+        <span class="dept-btn-name">情報システム学科</span>
+        <span class="dept-status" data-status="情報システム学科">読込中...</span>
+      </button>
+      <button type="button" class="dept-btn" data-dept="全学科">
+        <span class="dept-btn-name">全学科</span>
+        <span class="dept-status" data-status="全学科">読込中...</span>
+      </button>
+    </div>
+
+    <!-- 出題操作カード -->
+    <section class="app-card status-card">
+      <p class="remaining-text">
+        <span id="selected-dept-name">理学療法学科</span> の未回答：
+        <strong id="remaining-count">0</strong> / <span id="total-count">0</span> 問
+      </p>
+      <div class="complete-message" id="complete-message">
+        🎉 <span id="complete-dept-name">理学療法学科</span> のクイズはすべて完了しました！
+      </div>
+      <button type="button" class="primary-btn" id="start-quiz-btn">クイズ出題</button>
+    </section>
+
+    <!-- クイズ出題カード -->
+    <section class="app-card quiz-card" id="quiz-card">
+      <span class="quiz-dept-badge" id="quiz-dept-label">理学療法学科</span>
+      <h2 class="question-text" id="question-text">問題文</h2>
+      <div class="options-list" id="options-list"></div>
+
+      <div class="result-box" id="result-box">
+        <div class="result-title" id="result-title"></div>
+        <div class="explanation-text" id="explanation-text"></div>
+        <button type="button" class="primary-btn" id="next-btn">次の問題へ</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">© kyushutyuo Navigation System</footer>
+  </main>
+
+</body>
+</html>

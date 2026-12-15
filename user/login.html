@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ログイン - 九州中央リハビリテーション学院</title>
+    <link rel="stylesheet" href="common.css" />
+    <script type="module" src="login.js"></script>
+</head>
+
+<body class="auth-page">
+    <div class="login-container">
+        <img 
+            src="https://www.kcr.ac.jp/wp/wp-content/themes/tmp_2024/assets/images/common/apple-touch-icon.png" 
+            alt="九中リハ校章" 
+            class="school-logo" 
+        />
+        <h1>九州中央リハビリテーション学院</h1>
+        <h2>ログイン</h2>
+        <p class="sub-text">
+            メールアドレスとパスワードを入力してログインしてください。<br>
+            初めてご利用の方は、下のリンクから新規登録をお願いします。
+        </p>
+
+        <p id="error-msg" class="error-msg"></p>
+
+        <form id="login-form" class="form-body">
+            <div class="form-group">
+                <label for="user_id">メールアドレス</label>
+                <input type="email" id="user_id" name="user_id" placeholder="example@mail.com" required />
+            </div>
+
+            <div class="form-group">
+                <label for="password">パスワード</label>
+                <input type="password" id="password" name="password" placeholder="パスワードを入力" required />
+                
+                <label class="show-password">
+                    <input type="checkbox" onclick="togglePassword()"> パスワードを表示
+                </label>
+            </div>
+
+            <button type="submit" class="btn-submit" id="login-btn">ログイン</button>
+        </form>
+
+        <a href="signup.html" class="signup-link">初めてご利用の方はこちら（新規登録）</a>
+    </div>
+</body>
+</html>
