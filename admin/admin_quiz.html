@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>学科クイズ管理 - 来校ナビ</title>
+
+    <link rel="stylesheet" href="admin_common.css">
+    <!-- Excel(.xlsx)プルダウン付きテンプレート生成・読み込み用ライブラリ -->
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script type="module" src="admin_quiz.js"></script>
+</head>
+<body>
+
+    <!-- ユーザー画面と統一した上部ナビゲーションバー -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="admin_home.html" class="nav-back-btn">← 管理者ホームへ</a>
+            <div class="header-pill">管理者用</div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+
+        <div class="page-header">
+            <div class="page-header-en">QUIZ MANAGEMENT</div>
+            <h1>📝 学科クイズ管理</h1>
+            <p>クイズ問題・選択肢・解説の追加と編集を行います</p>
+        </div>
+
+        <!-- クイズの一括追加（プルダウン付きExcel / CSV対応） -->
+        <div class="form-card" style="background-color: #F0F9FF; border-color: #BAE6FD;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h2 style="color: #0369A1; margin: 0;">📂 Excel / CSVファイルから一括登録</h2>
+                <button type="button" id="csv-template-btn" style="padding: 7px 12px; border-radius: 8px; border: 1.5px solid #0284C7; background: #FFFFFF; color: #0369A1; font-size: 0.78rem; font-weight: 800; cursor: pointer;">
+                    📥 テンプレートExcelをダウンロード
+                </button>
+            </div>
+            <p style="font-size: 0.82rem; color: #475569; margin: 0 0 12px 0; line-height: 1.5;">
+                テンプレートExcel（<strong>対象学科・正解のプルダウン選択付き</strong>）に入力して選択するとまとめて登録できます。<br>
+                （※問題IDや出題順はシステム側で自動的に割り振られます／従来のCSVも利用可能です）
+            </p>
+            <div class="form-group" style="margin-bottom: 10px;">
+                <input type="file" id="quiz-csv-input" accept=".xlsx,.xls,.csv" style="width: 100%; padding: 10px; border: 1.5px dashed #0284C7; border-radius: 10px; background: #FFFFFF; font-size: 0.85rem;">
+            </div>
+            <button type="button" class="submit-btn" id="csv-upload-btn" style="background: #0284C7; margin-top: 0;">
+                選択したファイルを一括登録
+            </button>
+        </div>
+        
+        <!-- クイズ新規追加フォーム（出題順は自動採番） -->
+        <div class="form-card">
+            <h2>➕ 新しいクイズを追加（正解で10pt付与）</h2>
+            <form id="add-quiz-form">
+                <div class="form-group">
+                    <label for="quiz-department">対象学科</label>
+                    <select id="quiz-department" required>
+                        <option value="理学療法学科">理学療法学科</option>
+                        <option value="作業療法学科">作業療法学科</option>
+                        <option value="看護学科">看護学科</option>
+                        <option value="介護福祉学科">介護福祉学科</option>
+                        <option value="情報システム学科">情報システム学科</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quiz-question">問題文</label>
+                    <textarea id="quiz-question" rows="3" placeholder="例: ケガや病気のあと、「立つ・歩く」などの基本動作を取り戻すサポートをする専門職は？" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>選択肢（4つすべて入力してください）</label>
+                    <div class="options-input-grid">
+                        <div class="option-input-row">
+                            <span class="option-badge">A</span>
+                            <input type="text" id="quiz-option-0" placeholder="選択肢A" required>
+                        </div>
+                        <div class="option-input-row">
+                            <span class="option-badge">B</span>
+                            <input type="text" id="quiz-option-1" placeholder="選択肢B" required>
+                        </div>
+                        <div class="option-input-row">
+                            <span class="option-badge">C</span>
+                            <input type="text" id="quiz-option-2" placeholder="選択肢C" required>
+                        </div>
+                        <div class="option-input-row">
+                            <span class="option-badge">D</span>
+                            <input type="text" id="quiz-option-3" placeholder="選択肢D" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="quiz-answer">正解の選択肢</label>
+                    <select id="quiz-answer" required>
+                        <option value="0">A</option>
+                        <option value="1">B</option>
+                        <option value="2">C</option>
+                        <option value="3">D</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quiz-explanation">解説文（回答後に表示）</label>
+                    <textarea id="quiz-explanation" rows="2" placeholder="例: 理学療法士は、運動や物理的な刺激を使って基本動作の回復を支えるプロです。"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="add-submit-btn">クイズを登録</button>
+            </form>
+        </div>
+
+        <!-- 登録済みクイズ一覧（枠内スクロール＋5件ページ切り替え） -->
+        <div class="quiz-section-card">
+            <div class="list-toolbar">
+                <div class="list-toolbar-top">
+                    <h2 class="list-heading">登録済みクイズ一覧（<span id="quiz-count-label">0</span>件）</h2>
+                    <div class="bulk-toggle-btns">
+                        <button type="button" class="bulk-btn" id="expand-all-btn">すべて開く</button>
+                        <button type="button" class="bulk-btn" id="collapse-all-btn">すべて閉じる</button>
+                    </div>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="quiz-search-input" class="search-input" placeholder="🔍 問題文や選択肢のキーワードで検索...">
+                </div>
+                <div class="filter-tabs" id="filter-tabs">
+                    <button type="button" class="filter-tab active" data-filter="ALL">すべて</button>
+                    <button type="button" class="filter-tab" data-filter="理学療法学科">理学療法学科</button>
+                    <button type="button" class="filter-tab" data-filter="作業療法学科">作業療法学科</button>
+                    <button type="button" class="filter-tab" data-filter="看護学科">看護学科</button>
+                    <button type="button" class="filter-tab" data-filter="介護福祉学科">介護福祉学科</button>
+                    <button type="button" class="filter-tab" data-filter="情報システム学科">情報システム学科</button>
+                </div>
+            </div>
+
+            <div class="quiz-scroll-area" id="quiz-scroll-area">
+                <div class="quiz-list" id="quiz-list">
+                    <p style="text-align: center; color: #94A3B8;">クイズデータを読み込んでいます...</p>
+                </div>
+            </div>
+
+            <div class="pagination-bar" id="pagination-bar" style="display: none;">
+                <button type="button" class="page-btn" id="prev-page-btn">← 前へ</button>
+                <span class="page-info" id="page-info-label">1 / 1 ページ</span>
+                <button type="button" class="page-btn" id="next-page-btn">次へ →</button>
+            </div>
+        </div>
+
+        <footer class="app-footer">&copy; kyushutyuo Navigation System</footer>
+
+    </div>
+
+    <!-- ✏️ クイズ編集用モーダル -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ クイズ情報を編集</h2>
+                <button type="button" class="close-btn" id="close-modal-btn">✕</button>
+            </div>
+            <form id="edit-quiz-form">
+                <input type="hidden" id="edit-quiz-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-quiz-department">対象学科</label>
+                        <select id="edit-quiz-department" required>
+                            <option value="理学療法学科">理学療法学科</option>
+                            <option value="作業療法学科">作業療法学科</option>
+                            <option value="看護学科">看護学科</option>
+                            <option value="介護福祉学科">介護福祉学科</option>
+                            <option value="情報システム学科">情報システム学科</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-quiz-order">出題順（任意変更）</label>
+                        <input type="number" id="edit-quiz-order" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-quiz-question">問題文</label>
+                    <textarea id="edit-quiz-question" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>選択肢</label>
+                    <div class="options-input-grid">
+                        <div class="option-input-row">
+                            <span class="option-badge">A</span>
+                            <input type="text" id="edit-quiz-option-0" required>
+                        </div>
+                        <div class="option-input-row">
+                            <span class="option-badge">B</span>
+                            <input type="text" id="edit-quiz-option-1" required>
+                        </div>
+                        <div class="option-input-row">
+                            <span class="option-badge">C</span>
+                            <input type="text" id="edit-quiz-option-2" required>
+                        </div>
+                        <div class="option-input-row">
+                            <span class="option-badge">D</span>
+                            <input type="text" id="edit-quiz-option-3" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-quiz-answer">正解の選択肢</label>
+                    <select id="edit-quiz-answer" required>
+                        <option value="0">A</option>
+                        <option value="1">B</option>
+                        <option value="2">C</option>
+                        <option value="3">D</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-quiz-explanation">解説文</label>
+                    <textarea id="edit-quiz-explanation" rows="2"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="edit-submit-btn" style="background: #278568;">更新を保存</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

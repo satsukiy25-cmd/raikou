@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ポイント交換管理 - 来校ナビ</title>
+    <link rel="stylesheet" href="admin_common.css">
+    <script type="module" src="admin_items.js"></script>
+</head>
+<body class="page-admin-items">
+
+    <!-- ユーザー画面と統一した上部ナビゲーションバー -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="admin_home.html" class="nav-back-btn">← 管理者ホームへ</a>
+            <div class="header-pill">管理者用</div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+
+        <div class="page-header">
+            <div class="page-header-en">REWARD MANAGEMENT</div>
+            <h1>🎁 ポイント交換管理</h1>
+            <p>交換景品の追加・編集・必要ポイントの設定を行います</p>
+        </div>
+
+        <!-- 景品新規追加フォーム -->
+        <div class="form-card">
+            <h2>➕ 新しい景品・特典を追加</h2>
+            <form id="add-reward-form">
+                <div class="form-group">
+                    <label for="reward-image">景品画像（任意）</label>
+                    <input type="file" id="reward-image" accept="image/*">
+                    <div class="preview-wrapper" id="add-preview-wrapper" style="display: none;">
+                        <img id="add-image-preview" class="image-preview" src="" alt="プレビュー">
+                        <button type="button" class="clear-img-btn" id="add-clear-img-btn">画像をクリア</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reward-title">景品・特典名</label>
+                    <input type="text" id="reward-title" placeholder="例: オリジナルボールペン" required>
+                </div>
+                <div class="form-group">
+                    <label for="reward-points">必要ポイント (pt)</label>
+                    <input type="number" id="reward-points" placeholder="例: 100" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="reward-desc">説明文・引き換え場所</label>
+                    <textarea id="reward-desc" rows="2" placeholder="例: 1階受付スタッフに交換画面をご提示ください"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="add-submit-btn">景品を登録</button>
+            </form>
+        </div>
+
+        <!-- 登録済み景品一覧 -->
+        <h2 class="list-heading">登録済み景品一覧</h2>
+        <div class="reward-list" id="reward-list">
+            <p style="text-align: center; color: #94A3B8;">景品データを読み込んでいます...</p>
+        </div>
+
+        <footer class="app-footer">&copy; kyushutyuo Navigation System</footer>
+
+    </div>
+
+    <!-- ✏️ 景品編集用モーダル -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ 景品情報を編集</h2>
+                <button type="button" class="close-btn" id="close-modal-btn">✕</button>
+            </div>
+            <form id="edit-reward-form">
+                <input type="hidden" id="edit-reward-id">
+                <div class="form-group">
+                    <label for="edit-reward-image">景品画像（変更する場合のみ選択）</label>
+                    <input type="file" id="edit-reward-image" accept="image/*">
+                    <div class="preview-wrapper" id="edit-preview-wrapper" style="display: none;">
+                        <img id="edit-image-preview" class="image-preview" src="" alt="プレビュー">
+                        <button type="button" class="clear-img-btn" id="edit-clear-img-btn">画像を削除</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-reward-title">景品・特典名</label>
+                    <input type="text" id="edit-reward-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-reward-points">必要ポイント (pt)</label>
+                    <input type="number" id="edit-reward-points" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-reward-desc">説明文・引き換え場所</label>
+                    <textarea id="edit-reward-desc" rows="2"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="edit-submit-btn" style="background: #278568;">更新を保存</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
