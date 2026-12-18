@@ -12,8 +12,19 @@ import {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-// ※既存のユーザー側（home.js / login.js 等）と同じ firebaseConfig を設定してください
-const firebaseConfig = {
+// 1. ユーザー用 Firebase 設定 (openschool-aabd6) - ログイン＆プロフィール用
+const userFirebaseConfig = {
+    apiKey: "AIzaSyDfv_LL7WFRaAEfr8Y16kSngnTZqjIXZnI",
+    authDomain: "openschool-aabd6.firebaseapp.com",
+    projectId: "openschool-aabd6",
+    storageBucket: "openschool-aabd6.firebasestorage.app",
+    messagingSenderId: "556217312192",
+    appId: "1:556217312192:web:4c6f8d454faa72ed1cde25",
+    measurementId: "G-M3WP59K8H9"
+};
+
+// 2. 管理者用 Firebase 設定 (op-admin-c583f) - お問い合わせ送受信・履歴用
+const adminFirebaseConfig = {
     apiKey: "AIzaSyDissDMuJJygcRfrfXCtDrgs91fVnzAdDo",
     authDomain: "op-admin-c583f.firebaseapp.com",
     projectId: "op-admin-c583f",
@@ -23,9 +34,13 @@ const firebaseConfig = {
     measurementId: "G-NN7X59N07Z"
 };
 
-const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+// 各プロジェクトの初期化（重複初期化を防止）
+const userApp = getApps().some(a => a.name === "[DEFAULT]") ? getApp() : initializeApp(userFirebaseConfig);
+const adminApp = getApps().some(a => a.name === "adminApp") ? getApp("adminApp") : initializeApp(adminFirebaseConfig, "adminApp");
+
+const auth = getAuth(userApp);
+const userDb = getFirestore(userApp);   // ユーザープロフィール用DB
+const adminDb = getFirestore(adminApp); // お問い合わせ保存・取得用DB
 
 let currentUser = null;
 let userProfile = {};
@@ -58,7 +73,7 @@ function showNotice(text, type = "success") {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// 1. ログイン状態確認＆プロフィール自動入力
+// 1. ログイン状態確認＆プロフィール自動入力（ユーザー用 auth / userDb を使用）
 onAuthStateChanged(auth, async (user) => {
     if (!user) {
         window.location.href = "login.html";
@@ -74,7 +89,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     try {
-        const userSnap = await getDoc(doc(db, "users", user.uid));
+        const userSnap = await getDoc(doc(userDb, "users", user.uid));
         if (userSnap.exists()) {
             userProfile = userSnap.data();
             if (nameInput && userProfile.name) {
@@ -90,7 +105,7 @@ onAuthStateChanged(auth, async (user) => {
     await loadMyInquiries();
 });
 
-// 2. お問い合わせ送信処理
+// 2. お問い合わせ送信処理（管理者用 adminDb を使用）
 document.getElementById("contact-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!currentUser) return;
@@ -111,7 +126,7 @@ document.getElementById("contact-form")?.addEventListener("submit", async (e) =>
     submitBtn.textContent = "送信中...";
 
     try {
-        await addDoc(collection(db, "inquiries"), {
+        await addDoc(collection(adminDb, "inquiries"), {
             uid: currentUser.uid,
             userName: name,
             userEmail: email,
@@ -138,13 +153,13 @@ document.getElementById("contact-form")?.addEventListener("submit", async (e) =>
     }
 });
 
-// 3. 自分の送信履歴・返信の読み込み
+// 3. 自分の送信履歴・返信の読み込み（管理者用 adminDb を使用）
 async function loadMyInquiries() {
     const historyEl = document.getElementById("inquiry-history-list");
     if (!historyEl || !currentUser) return;
 
     try {
-        const q = query(collection(db, "inquiries"), where("uid", "==", currentUser.uid));
+        const q = query(collection(adminDb, "inquiries"), where("uid", "==", currentUser.uid));
         const snap = await getDocs(q);
 
         if (snap.empty) {
